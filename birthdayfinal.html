@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nana 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+
+  background: linear-gradient(-45deg,#ff4d6d,#ff8fa3,#ffb3c6,#ffccd5);
+  background-size: 400% 400%;
+  animation: gradient 8s ease infinite;
+}
+@keyframes gradient {
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+.screen {
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hidden { display:none; }
+
+button {
+  margin:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  transition:0.2s;
+}
+button:hover { transform:scale(1.1); }
+
+.slideshow-container {
+  width: 240px;
+  height: 240px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ✅ ONLY CHANGE HERE */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* changed from cover */
+  border-radius: 15px;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  background: transparent;
+
+
+}
+
+.slide.active { opacity: 1; }
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 4s linear infinite;
+}
+@keyframes floatUp {
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.cake {
+  font-size:60px;
+  transition:0.5s;
+}
+.cake.blown {
+  transform: scale(0.7);
+  opacity: 0.6;
+}
+
+.popup {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.popup-content {
+  background:white;
+  color:#ff4d6d;
+  padding:20px;
+  border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="giftScreen">
+  <h1>🎁 A surprise for you...</h1>
+  <div onclick="openGift()" style="font-size:80px;cursor:pointer;">🎁</div>
+  <p>Tap to open</p>
+</div>
+
+<div class="screen hidden" id="screen1">
+  <h1>🎂 Happy Birthday Nana 🎉</h1>
+  <button onclick="nextScreen()">Continue 💌</button>
+</div>
+
+<div class="screen hidden" id="screen2">
+
+  <h1>🎉 Happy Birthday 🎂</h1>
+
+  <div class="slideshow-container">
+    <img class="slide active" src="herphoto.jpg">
+    <img class="slide" src="herphoto2.jpg">
+    <img class="slide" src="herphoto3.jpg">
+    <img class="slide" src="herphoto4.jpg">
+    <img class="slide" src="herphoto5.jpg">
+    <img class="slide" src="herphoto6.jpg">
+    <img class="slide" src="herphoto7.jpg">
+    <img class="slide" src="herphoto8.jpg">
+    <img class="slide" src="herphoto9.jpg">
+    <img class="slide" src="herphoto10.jpg">
+  </div>
+
+  <p id="message"></p>
+
+  <div id="cake" class="cake">🎂</div>
+  <button onclick="blowCandles()">🕯 Blow Candles</button>
+
+  <audio id="music">
+    <source src="mysong.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <button onclick="showMessagePopup()">💌 Message</button>
+
+</div>
+
+<div class="popup" id="MessagePopup">
+  <div class="popup-content">
+    <p>
+      Never forget that there is someone who cares for you a lot more than you think 💖<br>
+      Your beloved, Priyanshu ✨
+    </p>
+    <button onclick="closeMessagePopup()">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function openGift(){
+  confetti({particleCount:150,spread:80});
+  document.getElementById("giftScreen").style.display="none";
+  document.getElementById("screen1").style.display="flex";
+}
+
+function nextScreen(){
+  document.getElementById("screen1").style.display="none";
+  document.getElementById("screen2").style.display="flex";
+
+  startTyping();
+  startSlideshow();
+
+  document.getElementById("music").play().catch(()=>{});
+}
+
+function startSlideshow(){
+  const slides=document.querySelectorAll(".slide");
+  let i=0;
+  setInterval(()=>{
+    slides[i].classList.remove("active");
+    i=(i+1)%slides.length;
+    slides[i].classList.add("active");
+  },3000);
+}
+
+const text="I hope today brings you happiness 🌸 Keep smiling ✨";
+function startTyping(){
+  let i=0, el=document.getElementById("message");
+  el.innerHTML="";
+  function type(){
+    if(i<text.length){
+      el.innerHTML+=text[i++];
+      setTimeout(type,40);
+    }
+  }
+  type();
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="💖";
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},500);
+
+function showMessagePopup(){
+  document.getElementById("MessagePopup").style.display="flex";
+}
+function closeMessagePopup(){
+  document.getElementById("MessagePopup").style.display="none";
+}
+
+function blowCandles(){
+  document.getElementById("cake").classList.add("blown");
+  confetti({particleCount:200,spread:100});
+}
+</script>
+
+</body>
+</html>
